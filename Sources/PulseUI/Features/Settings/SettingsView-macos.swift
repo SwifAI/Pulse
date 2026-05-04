@@ -17,6 +17,7 @@ struct SettingsView: View {
 
     var body: some View {
         List {
+#if !PULSE_DISABLE_REMOTE
             if !UserSettings.shared.isRemoteLoggingHidden {
                 if #available(macOS 15, *), store === RemoteLogger.shared.store {
                     RemoteLoggerSettingsView(viewModel: .shared)
@@ -25,6 +26,7 @@ struct SettingsView: View {
                         .foregroundColor(.secondary)
                 }
             }
+#endif
             Section("Store") {
                 // TODO: load this info async
                 //                if #available(macOS 13, *), let info = try? store.info() {

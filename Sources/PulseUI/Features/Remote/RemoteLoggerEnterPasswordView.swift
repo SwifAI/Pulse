@@ -2,6 +2,7 @@
 //
 // Copyright (c) 2020-2026 Alexander Grebenyuk (github.com/kean).
 
+#if !PULSE_DISABLE_REMOTE
 import SwiftUI
 import Network
 import Pulse
@@ -60,3 +61,4 @@ struct RemoteLoggerEnterPasswordView: View {
         }
     }
 }
+#endif

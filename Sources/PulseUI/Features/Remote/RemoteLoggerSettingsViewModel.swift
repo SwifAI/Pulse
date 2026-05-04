@@ -2,6 +2,7 @@
 //
 // Copyright (c) 2020-2026 Alexander Grebenyuk (github.com/kean).
 
+#if !PULSE_DISABLE_REMOTE
 import Foundation
 import SwiftUI
 import Combine
@@ -94,3 +95,4 @@ extension NWBrowser.Result {
         }
     }
 }
+#endif

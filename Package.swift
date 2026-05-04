@@ -16,9 +16,17 @@ let package = Package(
         .library(name: "PulseUI", targets: ["PulseUI"]),
     ],
     targets: [
-        .target(name: "Pulse", dependencies: ["PulseObjCHelpers"]),
+        .target(
+            name: "Pulse",
+            dependencies: ["PulseObjCHelpers"],
+            swiftSettings: [.define("PULSE_DISABLE_REMOTE")]
+        ),
         .target(name: "PulseProxy", dependencies: ["Pulse"]),
-        .target(name: "PulseUI", dependencies: ["Pulse"]),
+        .target(
+            name: "PulseUI",
+            dependencies: ["Pulse"],
+            swiftSettings: [.define("PULSE_DISABLE_REMOTE")]
+        ),
         .target(name: "PulseObjCHelpers"),
     ]
 )

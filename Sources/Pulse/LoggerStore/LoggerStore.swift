@@ -88,9 +88,11 @@ public final class LoggerStore: @unchecked Sendable, Identifiable {
 
     @MainActor
     private static func _register(store: LoggerStore) {
+#if !PULSE_DISABLE_REMOTE
         if RemoteLogger.shared.store == nil {
             RemoteLogger.shared.initialize(store: store)
         }
+#endif
     }
 
     private static func makeDefault() -> LoggerStore {

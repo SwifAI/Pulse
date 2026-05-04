@@ -16,11 +16,13 @@ public struct SettingsView: View {
 
     public var body: some View {
         Form {
+#if !PULSE_DISABLE_REMOTE
             if #available(tvOS 18, *),
                 !UserSettings.shared.isRemoteLoggingHidden,
                 store === RemoteLogger.shared.store {
                 RemoteLoggerSettingsView(viewModel: .shared)
             }
+#endif
             Section {
                 if #available(tvOS 16, *) {
                     NavigationLink(destination: StoreDetailsView(source: .store(store))) {

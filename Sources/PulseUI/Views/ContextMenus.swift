@@ -260,6 +260,7 @@ package struct StringSearchOptionsMenu: View {
 }
 
 #if os(iOS) || os(visionOS)
+#if !PULSE_DISABLE_REMOTE
 @available(iOS 18, tvOS 18, macOS 15, watchOS 11, visionOS 1, *)
 struct OpenOnMacOverlay: View {
     let entity: NSManagedObject
@@ -309,6 +310,18 @@ private func openOnMac(_ entity: NSManagedObject) {
         RemoteLogger.shared.showDetails(for: task)
     }
 }
+#else
+@available(iOS 18, tvOS 18, macOS 15, watchOS 11, visionOS 1, *)
+struct OpenOnMacOverlay: View {
+    let entity: NSManagedObject
+    var body: some View { EmptyView() }
+}
+
+struct ButtonOpenOnMac: View {
+    let entity: NSManagedObject
+    var body: some View { EmptyView() }
+}
+#endif
 #endif
 
 package struct AttributedStringShareMenu: View {

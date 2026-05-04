@@ -13,7 +13,9 @@ public struct SettingsView: View {
     private let store: LoggerStore
     @State private var newHeaderName = ""
     @EnvironmentObject private var settings: UserSettings
+#if !PULSE_DISABLE_REMOTE
     @ObservedObject private var logger: RemoteLogger = .shared
+#endif
 
     public init(store: LoggerStore = .shared) {
         self.store = store
@@ -21,18 +23,22 @@ public struct SettingsView: View {
 
     public var body: some View {
         Form {
+#if !PULSE_DISABLE_REMOTE
             if !UserSettings.shared.isRemoteLoggingHidden,
                store === RemoteLogger.shared.store {
                 RemoteLoggerSettingsView(viewModel: .shared)
             }
+#endif
             Section("Other") {
                 NavigationLink(destination: StoreDetailsView(source: .store(store)), label: {
                     Text("Store Info")
                 })
             }
         }
+#if !PULSE_DISABLE_REMOTE
         .animation(.default, value: logger.selectedServerName)
         .animation(.default, value: logger.servers)
+#endif
     }
 }
 

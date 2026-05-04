@@ -2,6 +2,7 @@
 //
 // Copyright (c) 2020-2026 Alexander Grebenyuk (github.com/kean).
 
+#if !PULSE_DISABLE_REMOTE
 import Foundation
 import Network
 import CryptoKit
@@ -307,3 +308,4 @@ extension DispatchData {
         }
     }
 }
+#endif

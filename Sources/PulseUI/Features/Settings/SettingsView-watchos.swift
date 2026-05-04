@@ -19,6 +19,7 @@ public struct SettingsView: View {
 
     public var body: some View {
         Form {
+#if !PULSE_DISABLE_REMOTE
             Section {
                 if !UserSettings.shared.isRemoteLoggingHidden,
                    store === RemoteLogger.shared.store {
@@ -33,6 +34,7 @@ public struct SettingsView: View {
 #endif
                 }
             }
+#endif
             Section {
                 Button("Share Store") { isShowingShareView = true }
             }

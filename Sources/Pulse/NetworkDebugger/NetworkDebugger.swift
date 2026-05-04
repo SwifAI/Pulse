@@ -4,6 +4,7 @@
 
 import Foundation
 
+#if !PULSE_DISABLE_REMOTE
 final class NetworkDebugger: @unchecked Sendable {
     private var mocks: [UUID: URLSessionMock] = [:]
 
@@ -55,3 +56,5 @@ final class NetworkDebugger: @unchecked Sendable {
         }
     }
 }
+
+#endif

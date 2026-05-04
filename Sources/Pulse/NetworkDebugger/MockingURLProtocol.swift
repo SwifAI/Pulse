@@ -4,6 +4,27 @@
 
 import Foundation
 
+#if PULSE_DISABLE_REMOTE
+
+/// Stub when remote/mocking feature is disabled.
+public final class MockingURLProtocol: URLProtocol, @unchecked Sendable {
+    public override func startLoading() {
+        client?.urlProtocol(self, didFailWithError: URLError(.unknown))
+    }
+    public override func stopLoading() {}
+    public override class func canInit(with request: URLRequest) -> Bool { false }
+    static let requestMockedHeaderName = "X-PulseRequestMocked"
+}
+
+extension MockingURLProtocol {
+    @MainActor
+    public static func enableAutomaticRegistration() {
+        // no-op when remote/mocking is disabled
+    }
+}
+
+#else
+
 /// A custom `URLProtocol` that enables Pulse network debugging features such
 /// as mocking of the network responses.
 public final class MockingURLProtocol: URLProtocol, @unchecked Sendable {
@@ -80,3 +101,5 @@ private extension URLSession {
         return self.pulse_init2(configuration: configuration, delegate: delegate, delegateQueue: delegateQueue)
     }
 }
+
+#endif
