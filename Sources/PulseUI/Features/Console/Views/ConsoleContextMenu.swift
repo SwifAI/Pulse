@@ -61,44 +61,11 @@ struct ConsoleContextMenu: View {
                     }
                 }
             }
-            Section {
-                if !UserDefaults.standard.bool(forKey: "pulse-disable-support-prompts") {
-                    Button(action: buttonGetPulseProTapped) {
-                        Label("Get Pulse Pro", systemImage: "link")
-                    }
-                    Button(action: buttonSponsorTapped) {
-                        Label("Sponsor", systemImage: "heart")
-                    }
-                }
-                if !UserDefaults.standard.bool(forKey: "pulse-disable-report-issue-prompts") {
-                    Button(action: buttonSendFeedbackTapped) {
-                        Label("Report Issue", systemImage: "envelope")
-                    }
-                }
-            }
+            // External-link items (Get Pulse Pro / Sponsor / Report Issue)
+            // are intentionally removed from this fork.
         } label: {
             Image(systemName: "ellipsis")
         }
-    }
-
-    private func buttonGetPulseProTapped() {
-        URL(string: "https://pulselogger.com").map(openURL)
-    }
-
-    private func buttonSponsorTapped() {
-        URL(string: "https://github.com/sponsors/kean").map(openURL)
-    }
-
-    private func buttonSendFeedbackTapped() {
-        URL(string: "https://github.com/kean/Pulse/issues").map(openURL)
-    }
-
-    private func openURL(_ url: URL) {
-#if os(macOS)
-        NSWorkspace.shared.open(url)
-#else
-        UIApplication.shared.open(url)
-#endif
     }
 }
 
